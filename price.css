@@ -1,0 +1,131 @@
+/* ==========================================================================
+   price.css — таблица цен
+   Четыре колонки: тип услуги, диагностика, ремонт, выезд.
+   Значения приходят из Google Таблицы (js/prices-sheet.js), но в разметке
+   лежат запасные строки — таблица читается и без скрипта.
+   На мобильных строка превращается в карточку, подписи колонок берутся
+   из data-label у ячеек.
+   ========================================================================== */
+
+.price-table {
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.price-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* На мобильных шапку прячем визуально, но оставляем скринридерам:
+   без неё таблица теряет названия колонок. */
+.price-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.price-table tbody tr {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px;
+}
+
+.price-table tbody tr + tr {
+  border-top: 1px solid var(--line-soft);
+}
+
+.price-table td {
+  color: var(--navy);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-table td:first-child {
+  font-weight: 700;
+}
+
+/* Каждая цена на телефоне — отдельная строка «подпись … значение». */
+.price-table td + td {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.price-table td + td::before {
+  content: attr(data-label);
+  color: var(--muted-2);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.price-table__note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@media (min-width: 768px) {
+  .price-table table {
+    display: table;
+  }
+
+  .price-table thead {
+    position: static;
+    display: table-header-group;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    background: var(--bg);
+  }
+
+  .price-table thead th {
+    padding: 14px 24px;
+    color: var(--navy);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .price-table tbody tr {
+    display: table-row;
+    gap: 0;
+    padding: 0;
+  }
+
+  .price-table tbody td {
+    padding: 17px 24px;
+    border-top: 1px solid var(--line-soft);
+    font-size: 0.95rem;
+  }
+
+  .price-table tbody td + td {
+    display: table-cell;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  .price-table tbody td + td::before {
+    content: none;
+  }
+
+  .price-table tbody td:first-child {
+    width: 40%;
+  }
+
+  .price-table tbody td:not(:first-child) {
+    width: 20%;
+  }
+}
