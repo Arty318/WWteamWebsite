@@ -1,0 +1,14 @@
+# Единые переводы строк для всей команды: в репозитории всегда LF.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+
+# bat/cmd должны быть с CRLF, иначе cmd.exe спотыкается
+*.cmd text eol=crlf
